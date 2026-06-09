@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocoder 竞品分析报告</title>
+  <style>
+    :root {
+      --bg: #f7faf9;
+      --paper: #ffffff;
+      --surface: #f0f7f5;
+      --surface-2: #e8f3f0;
+      --text: #14201d;
+      --muted: #64736f;
+      --line: #dbe7e3;
+      --brand: #13d89d;
+      --brand-dark: #07936c;
+      --blue: #2563eb;
+      --violet: #7c3aed;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 18px 48px rgba(20, 32, 29, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(19, 216, 157, 0.16), transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(37, 99, 235, 0.08), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 48%, #eef6f3 100%);
+      font-family: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1200px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 118px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 247, 245, 0.94)),
+        linear-gradient(90deg, rgba(19, 216, 157, 0.14), rgba(37, 99, 235, 0.08));
+      box-shadow: var(--shadow);
+      padding: 46px;
+      contain: paint;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -130px;
+      width: 430px;
+      height: 430px;
+      background: conic-gradient(from 145deg, rgba(19, 216, 157, 0.28), rgba(37, 99, 235, 0.1), transparent);
+      filter: blur(10px);
+      opacity: 0.95;
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      color: #075f48;
+      background: rgba(19, 216, 157, 0.14);
+      border: 1px solid rgba(19, 216, 157, 0.32);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      color: #10201c;
+      font-size: clamp(34px, 5vw, 60px);
+    }
+
+    .hero-subtitle {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 18px 0 0;
+      color: #51615d;
+      font-size: 18px;
+    }
+
+    .metric-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .metric,
+    .card,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 34px rgba(20, 32, 29, 0.07);
+    }
+
+    .metric {
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      color: #0f201c;
+      font-size: 28px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: #10201c;
+      font-size: 26px;
+    }
+
+    .section-note {
+      max-width: 460px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-item {
+      padding: 18px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .summary-item:hover,
+    .product-card:hover,
+    .theme-card:hover,
+    .rec-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(19, 216, 157, 0.56);
+      box-shadow: 0 18px 40px rgba(19, 216, 157, 0.12);
+    }
+
+    .summary-item h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .summary-item p,
+    .theme-card p,
+    .rec-card p {
+      margin: 0;
+      color: #566762;
+      font-size: 14px;
+    }
+
+    .insight-banner {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border: 1px solid rgba(19, 216, 157, 0.32);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(19, 216, 157, 0.13), rgba(255, 255, 255, 0.9));
+      color: #0f3d31;
+      box-shadow: 0 14px 32px rgba(19, 216, 157, 0.09);
+      font-size: 18px;
+      font-weight: 850;
+    }
+
+    .insight-banner span {
+      display: block;
+      margin-top: 6px;
+      color: #60716d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .survey-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 14px;
+    }
+
+    .survey-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .survey-background {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 18px;
+      margin-bottom: 14px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(19, 216, 157, 0.1), rgba(255, 255, 255, 0.92));
+    }
+
+    .survey-background h3 {
+      margin: 10px 0 8px;
+      font-size: 18px;
+    }
+
+    .survey-background p {
+      margin: 0;
+      color: #566762;
+      font-size: 13px;
+    }
+
+    .survey-question {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.05);
+      color: #53625f;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .survey-question strong {
+      color: #174239;
+    }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .source-item {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .source-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #10201c;
+      font-size: 18px;
+    }
+
+    .source-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .survey-kpi {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 26px rgba(20, 32, 29, 0.05);
+    }
+
+    .survey-kpi strong {
+      display: block;
+      color: #0f201c;
+      font-size: 25px;
+      line-height: 1.15;
+    }
+
+    .survey-kpi span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .survey-panel h3 {
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
+
+    .survey-bar-row {
+      margin-top: 12px;
+    }
+
+    .survey-bar-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      color: #40514c;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .survey-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .survey-detail {
+      padding: 16px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .survey-detail:hover {
+      transform: translateY(-3px);
+      border-color: rgba(19, 216, 157, 0.56);
+      box-shadow: 0 18px 40px rgba(19, 216, 157, 0.12);
+    }
+
+    .survey-detail .tag {
+      margin-bottom: 10px;
+    }
+
+    .survey-detail h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .survey-detail p {
+      margin: 0;
+      color: #566762;
+      font-size: 13px;
+    }
+
+    .survey-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .high {
+      color: #991b1b;
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .medium {
+      color: #92400e;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.24);
+    }
+
+    .low {
+      color: #166534;
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid rgba(22, 163, 74, 0.22);
+    }
+
+    .blue {
+      color: #075985;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(20, 32, 29, 0.06);
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: #174239;
+      background: #effaf6;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    td {
+      color: #40514c;
+    }
+
+    tbody tr {
+      transition: background 180ms ease;
+    }
+
+    tbody tr:hover {
+      background: #f4fbf8;
+    }
+
+    .product-name {
+      color: #10201c;
+      font-weight: 850;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pricing-card {
+      padding: 16px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(19, 216, 157, 0.56);
+      box-shadow: 0 18px 40px rgba(19, 216, 157, 0.12);
+    }
+
+    .pricing-card h3 {
+      margin: 10px 0 8px;
+      font-size: 16px;
+    }
+
+    .pricing-card p {
+      margin: 0;
+      color: #566762;
+      font-size: 13px;
+    }
+
+    .pricing-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pricing-shot {
+      overflow: hidden;
+      margin: 0;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pricing-shot:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37, 99, 235, 0.36);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.1);
+    }
+
+    .pricing-shot a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .pricing-shot img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #f7faf9;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pricing-shot figcaption {
+      padding: 12px 14px 14px;
+    }
+
+    .pricing-shot strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #10201c;
+      font-size: 14px;
+    }
+
+    .pricing-shot span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pricing-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .heat-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      padding: 16px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .product-card h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .bar-row {
+      margin-top: 11px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #40514c;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e5efeb;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), var(--blue));
+    }
+
+    .sentiment {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .sentiment div {
+      padding: 8px;
+      border-radius: 8px;
+      background: #f3f8f6;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .sentiment strong {
+      display: block;
+      margin-top: 1px;
+      color: #10201c;
+      font-size: 16px;
+    }
+
+    .method-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .evidence-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 26px rgba(20, 32, 29, 0.05);
+    }
+
+    .evidence-card h3 {
+      margin: 0 0 8px;
+      color: #10201c;
+      font-size: 14px;
+    }
+
+    .confidence {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .confidence-a {
+      color: #075f48;
+      background: rgba(19, 216, 157, 0.16);
+    }
+
+    .confidence-b {
+      color: #075985;
+      background: rgba(37, 99, 235, 0.11);
+    }
+
+    .confidence-c {
+      color: #92400e;
+      background: rgba(217, 119, 6, 0.13);
+    }
+
+    .evidence-card p {
+      margin: 0;
+      color: #64736f;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .theme-card,
+    .rec-card {
+      padding: 18px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .theme-card .tag {
+      margin-bottom: 12px;
+    }
+
+    .theme-card h3,
+    .rec-card h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pain-chart-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .pie-panel {
+      padding: 18px;
+    }
+
+    .pie-chart {
+      position: relative;
+      width: min(220px, 100%);
+      aspect-ratio: 1;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          #dc2626 0 28%,
+          #d97706 28% 46%,
+          #2563eb 46% 63%,
+          #7c3aed 63% 78%,
+          #16a34a 78% 89%,
+          #64736f 89% 100%
+        );
+      box-shadow: inset 0 0 0 1px rgba(20, 32, 29, 0.08), 0 16px 36px rgba(20, 32, 29, 0.09);
+    }
+
+    .pie-chart::after {
+      content: "负向反馈";
+      position: absolute;
+      inset: 31%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #10201c;
+      font-size: 13px;
+      font-weight: 850;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(20, 32, 29, 0.08);
+    }
+
+    .legend-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .legend-list li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 9px;
+      color: #40514c;
+      font-size: 13px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot-color);
+    }
+
+    .negative-grid,
+    .investor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .negative-card,
+    .investor-card {
+      padding: 16px;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .negative-card:hover,
+    .investor-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(19, 216, 157, 0.56);
+      box-shadow: 0 18px 40px rgba(19, 216, 157, 0.12);
+    }
+
+    .negative-card h3,
+    .investor-card h3 {
+      margin: 10px 0 8px;
+      font-size: 16px;
+    }
+
+    .negative-card p,
+    .investor-card p {
+      margin: 0;
+      color: #566762;
+      font-size: 13px;
+    }
+
+    .investor-thesis {
+      padding: 18px 20px;
+      border: 1px solid rgba(19, 216, 157, 0.32);
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(19, 216, 157, 0.13), rgba(255, 255, 255, 0.92));
+      color: #0f3d31;
+      font-size: 18px;
+      font-weight: 850;
+      box-shadow: 0 14px 32px rgba(19, 216, 157, 0.09);
+    }
+
+    .investor-thesis span {
+      display: block;
+      margin-top: 6px;
+      color: #60716d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .quote-card {
+      padding: 16px;
+      border-left: 4px solid var(--brand);
+    }
+
+    .quote-card h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .quote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .quote-meta span {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f1f8f5;
+      border: 1px solid #dceae5;
+    }
+
+    .quote-card blockquote {
+      margin: 0;
+      color: #344541;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .quote-card a {
+      color: #08785a;
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+    }
+
+    .position-map {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(19, 216, 157, 0.07), transparent),
+        #ffffff;
+    }
+
+    .axis {
+      position: absolute;
+      inset: 58px 34px 48px;
+      border-left: 1px solid #bdd4cd;
+      border-bottom: 1px solid #bdd4cd;
+    }
+
+    .axis::before,
+    .axis::after {
+      position: absolute;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .axis::before {
+      content: "上线成熟度";
+      top: -30px;
+      left: 0;
+    }
+
+    .axis::after {
+      content: "AI 生成速度";
+      right: 0;
+      bottom: -30px;
+    }
+
+    .dot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #174239;
+      background: #eef8f5;
+      border: 1px solid #bcd8cf;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .dot.autocoder {
+      color: #063f30;
+      background: rgba(19, 216, 157, 0.2);
+      border-color: rgba(19, 216, 157, 0.72);
+      box-shadow: 0 0 0 7px rgba(19, 216, 157, 0.11);
+    }
+
+    .map-source-note {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 16px;
+      color: #6a7a76;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fbfa;
+      color: #40514c;
+      font-size: 14px;
+    }
+
+    .recommendations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rec-index {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1040px) {
+      .metric-grid,
+      .summary-strip,
+      .survey-kpis,
+      .survey-detail-grid,
+      .pricing-grid,
+      .heat-grid,
+      .evidence-grid,
+      .theme-grid,
+      .quote-grid,
+      .negative-grid,
+      .investor-grid,
+      .recommendations {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .survey-grid,
+      .survey-background,
+      .pain-chart-grid,
+      .pricing-gallery,
+      .vs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 24px, 1200px);
+      }
+
+      .topbar,
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .meta,
+      .section-note {
+        text-align: left;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 30px 20px;
+      }
+
+      .metric-grid,
+      .summary-strip,
+      .survey-kpis,
+      .survey-detail-grid,
+      .pricing-grid,
+      .heat-grid,
+      .evidence-grid,
+      .pricing-gallery,
+      .theme-grid,
+      .quote-grid,
+      .negative-grid,
+      .investor-grid,
+      .recommendations {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        width: 96px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div class="brand">
+        <img class="logo" alt="Autocoder 图形标志" src="autocoder-logo-icon.png?v=1" />
+      </div>
+      <div class="meta">
+        数据来源：Reddit、Discord、X、Instagram、自有问卷<br />
+        市场观察版本：2026 年 6 月
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">AI 编程与低代码市场竞品研究</span>
+      <h1>Autocoder 竞品分析与社媒洞察报告</h1>
+      <p class="hero-subtitle">
+        面向内部汇报的可视化看板：聚焦竞品定位、社媒热度、用户情绪、核心痛点与 Autocoder 的战略机会。
+      </p>
+      <div class="metric-grid">
+        <div class="metric"><strong>5</strong><span>核心竞品</span></div>
+        <div class="metric"><strong>4</strong><span>社媒渠道</span></div>
+        <div class="metric"><strong>26</strong><span>问卷有效样本</span></div>
+        <div class="metric"><strong>69%</strong><span>希望获得教程指导</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>1. 执行摘要</h2>
+        <p class="section-note">页面保留关键信息，详细分析建议在汇报稿中展开。</p>
+      </div>
+      <div class="summary-strip">
+        <article class="card summary-item">
+          <h3>市场变化</h3>
+          <p>讨论重点从“生成页面”转向“真实产品交付”。</p>
+        </article>
+        <article class="card summary-item">
+          <h3>用户需求</h3>
+          <p>速度、界面质量、后端能力、代码可控性同时被关注。</p>
+        </article>
+        <article class="card summary-item">
+          <h3>机会判断</h3>
+          <p>Autocoder 可主打“快速生成 + 工程化上线”。</p>
+        </article>
+      </div>
+      <div class="insight-banner">
+        速度是入场券，交付信任才是长期壁垒。
+        <span>AI 编程工具的竞争正在从“谁生成得快”，转向“谁能更快、更稳地交付真实产品”。</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>2. 自有问卷调研洞察</h2>
+        <p class="section-note">基于 26 份有效回答，邮箱列已排除，仅保留匿名统计。</p>
+      </div>
+      <div class="panel survey-background">
+        <div>
+          <span class="tag blue">问卷背景</span>
+          <h3>在校美国大学生与工作者样本</h3>
+          <p>样本主要来自在校美国大学生和工作者，属于便利抽样；适合用于早期需求验证和方向判断，不直接代表全市场比例。</p>
+        </div>
+        <div class="source-list">
+          <div class="source-item"><strong>6</strong><span>CMU 背景</span></div>
+          <div class="source-item"><strong>5</strong><span>UC Berkeley 背景</span></div>
+          <div class="source-item"><strong>4</strong><span>NYU 背景</span></div>
+          <div class="source-item"><strong>1</strong><span>Google 软件工程师</span></div>
+          <div class="source-item"><strong>1</strong><span>TikTok 算法岗位</span></div>
+          <div class="source-item"><strong>9</strong><span>其他学校或岗位背景</span></div>
+        </div>
+      </div>
+      <div class="survey-kpis">
+        <div class="survey-kpi"><strong>26</strong><span>有效回答</span></div>
+        <div class="survey-kpi"><strong>77%</strong><span>学生用户占比</span></div>
+        <div class="survey-kpi"><strong>69%</strong><span>担心 Bug 或不可预测错误</span></div>
+        <div class="survey-kpi"><strong>69%</strong><span>希望获得教程指导</span></div>
+      </div>
+      <div class="survey-grid">
+        <div class="panel survey-panel">
+          <h3>样本结构与采用阶段</h3>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>学生用户</span><span>20 / 26</span></div><div class="bar"><span style="width: 77%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>软件工程师</span><span>4 / 26</span></div><div class="bar"><span style="width: 15%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>零基础或基础编码背景</span><span>18 / 26</span></div><div class="bar"><span style="width: 69%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>已使用或尝试 Vibe Coding</span><span>13 / 26</span></div><div class="bar"><span style="width: 50%;"></span></div></div>
+          <div class="survey-question"><strong>原问题：</strong>Which of the following best describes your role? / What is your technical background? / Have you heard of or tried "Vibe Coding"?</div>
+        </div>
+        <div class="panel survey-panel">
+          <h3>需求强度与关键阻力</h3>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>最兴奋：开发速度显著提升</span><span>17 / 26</span></div><div class="bar"><span style="width: 65%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>最大担忧：Bug 或不可预测错误</span><span>18 / 26</span></div><div class="bar"><span style="width: 69%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>最大担忧：后端与架构不可控</span><span>12 / 26</span></div><div class="bar"><span style="width: 46%;"></span></div></div>
+          <div class="survey-bar-row"><div class="survey-bar-label"><span>最大担忧：安全与隐私</span><span>11 / 26</span></div><div class="bar"><span style="width: 42%;"></span></div></div>
+          <div class="survey-question"><strong>原问题：</strong>What excites you the most about AI-assisted Vibe Coding? / What are your biggest concerns or barriers when using AI coding tools?</div>
+        </div>
+      </div>
+      <div class="survey-detail-grid">
+        <article class="card survey-detail"><span class="tag high">场景</span><h3>移动端与个人项目优先</h3><p>Mobile app 被 15 人选择，Personal website / Portfolio 被 13 人选择，说明轻量产品和个人项目最适合早期验证。</p><div class="survey-question"><strong>原问题：</strong>In which scenarios would you most likely use a vibe coding tool?</div></article>
+        <article class="card survey-detail"><span class="tag blue">工具</span><h3>Claude Code 认知最高</h3><p>Claude Code 被 16 人提及，Cursor 8 人、Lovable 7 人；仍有 9 人选择 None of the above，说明教育空间仍然存在。</p></article>
+        <article class="card survey-detail"><span class="tag medium">转化</span><h3>先证明价值，再推动试用</h3><p>9 人愿意作为早期用户体验，14 人希望先看更多更新；“观望但不排斥”是主要转化池。</p></article>
+        <article class="card survey-detail"><span class="tag low">内容</span><h3>教程比概念更有推动力</h3><p>Product tutorials and prompt guides 被 18 人选择，案例展示 14 人、成功案例 12 人；内容应优先解决上手门槛。</p><div class="survey-question"><strong>原问题：</strong>What content would you like to see from an AI coding platform to help you get started?</div></article>
+      </div>
+      <p class="survey-note">问卷时间：2026 年 6 月 5 日至 6 月 8 日；样本量 n=26，适合作为早期需求验证与内容策略参考。</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>3. 竞品功能矩阵</h2>
+        <p class="section-note">以管理层快速阅读为目标，保留最关键的定位差异。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>产品</th>
+              <th>核心定位</th>
+              <th>主要优势</th>
+              <th>典型用户</th>
+              <th>主要短板</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="product-name">Replit</td>
+              <td>云端开发环境 + AI 编程助手</td>
+              <td>在线编码、部署、协作和开发者生态较完整</td>
+              <td>开发者、学生、独立开发者</td>
+              <td>价格敏感、性能体验和 AI 稳定性被反复讨论</td>
+            </tr>
+            <tr>
+              <td class="product-name">Lovable</td>
+              <td>自然语言生成应用原型</td>
+              <td>从想法到产品原型的速度快，社媒传播性强</td>
+              <td>创业者、产品经理、个人项目用户</td>
+              <td>复杂业务逻辑、调试体验和代码控制仍有不足</td>
+            </tr>
+            <tr>
+              <td class="product-name">v0 by Vercel</td>
+              <td>AI 前端与界面生成</td>
+              <td>界面质量高，前端代码风格更贴近开发者习惯</td>
+              <td>前端团队、设计师、Vercel 生态用户</td>
+              <td>完整全栈应用交付能力相对依赖外部工具</td>
+            </tr>
+            <tr>
+              <td class="product-name">Bubble.io</td>
+              <td>成熟无代码业务应用平台</td>
+              <td>业务流程、插件生态和可视化搭建能力成熟</td>
+              <td>非技术创业者、代理机构、运营团队</td>
+              <td>学习曲线、扩展性争议和平台锁定问题明显</td>
+            </tr>
+            <tr>
+              <td class="product-name">Readdy</td>
+              <td>AI 网站与界面生成</td>
+              <td>视觉探索快，适合营销页和早期界面方案</td>
+              <td>市场人员、创作者、早期产品团队</td>
+              <td>复杂应用案例和差异化证明仍需加强</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>4. 定价策略与商业化对比</h2>
+        <p class="section-note">基于本次截图观察；价格与促销可能随地区、时间和活动调整。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>产品</th>
+              <th>价格层级</th>
+              <th>折扣 / 促销机制</th>
+              <th>商业化意图</th>
+              <th>对 Autocoder 的启示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="product-name">Lovable</td>
+              <td>Free；Pro $25/月；Business $50/月；Enterprise 平台费</td>
+              <td>学生验证后最高可享 Pro 50% off；另有 Campus / Kids 教育入口</td>
+              <td>用低门槛免费版拉新，用学生折扣扩大校园和年轻创作者渗透</td>
+              <td>Autocoder 若面向学生和早期创作者，应补充学生价或校园 credits 包</td>
+            </tr>
+            <tr>
+              <td class="product-name">Replit</td>
+              <td>Free；Core 约 $20/月；Pro 约 $95-100/月；Enterprise Custom</td>
+              <td>年付折扣可见，Core 截图显示约 20% off，Pro 约 5% off</td>
+              <td>用免费额度建立习惯，再通过年付锁定个人开发者和专业用户</td>
+              <td>Autocoder 可用年付折扣和 credits rollover 提高留存与预收现金流</td>
+            </tr>
+            <tr>
+              <td class="product-name">v0 by Vercel</td>
+              <td>Free；Team $30/用户/月；Business $100/用户/月；Enterprise Custom</td>
+              <td>截图中未看到学生折扣，主要采用 team / seat / credits 逻辑</td>
+              <td>面向团队协作和 Vercel 生态用户，将 UI 生成嵌入开发工作流</td>
+              <td>Autocoder 需要把“完整项目交付”讲清楚，避免只按单次生成能力竞争</td>
+            </tr>
+            <tr>
+              <td class="product-name">Bubble.io</td>
+              <td>Free；Starter $59/月；Growth $209/月；Team $549/月；Enterprise 联系销售</td>
+              <td>年付最高可省 20%</td>
+              <td>成熟 no-code 平台以业务应用、团队协作和更高 ARPU 为核心</td>
+              <td>Autocoder 可向看板、CRM、支付和数据库等高价值业务场景迁移</td>
+            </tr>
+            <tr>
+              <td class="product-name">Readdy</td>
+              <td>Free；Starter $25/月；Pro $40/月；Agency $120/月；Agency Pro $199/月；Ultimate $1299/月</td>
+              <td>1 年 40% off，2 年 50% off，3 年 60% off；年付后 Starter 约 $15/月、Pro 约 $24/月</td>
+              <td>用强折扣推动长期订阅，重点锁定 agency 和高用量网站生成场景</td>
+              <td>Autocoder 可参考长期订阅折扣，但需要避免过早用过深折扣稀释价值感</td>
+            </tr>
+            <tr>
+              <td class="product-name">Autocoder</td>
+              <td>Free $0/用户/月；Standard $25/用户/月；Pro $60/用户/月</td>
+              <td>截图中未看到明确学生折扣或年付折扣；可通过任务获取免费 credits</td>
+              <td>以 credits 和项目完成量分层，用后端、私有项目、域名、导出和支持承载高级价值</td>
+              <td>优势是“完整项目价值”清晰；短板是学生转化和年付锁定机制仍可加强</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pricing-grid">
+        <article class="card pricing-card"><span class="tag blue">优势</span><h3>Autocoder 的价值锚点更接近完整项目</h3><p>Free / Standard / Pro 可直接对应 mini project、3-5 个完整项目、8-12 个 full-scale projects，比单纯按消息或页面生成更容易讲清楚 ROI。</p></article>
+        <article class="card pricing-card"><span class="tag high">短板</span><h3>学生与早期用户缺少显性优惠</h3><p>Lovable 的 50% student discount 对本报告 77% 学生样本很有吸引力；Autocoder 目前需要更明确的 student launch plan。</p></article>
+        <article class="card pricing-card"><span class="tag medium">机会</span><h3>年付与 credits 机制可以形成留存</h3><p>Replit、Bubble.io 和 Readdy 都在用年付折扣锁定用户；Autocoder 可做年付折扣、credits rollover 和任务 credits 组合。</p></article>
+      </div>
+      <div class="pricing-gallery">
+        <figure class="card pricing-shot"><a href="evidence/pricing-v0.png"><img src="evidence/pricing-v0.png" alt="v0 pricing screenshot" /><figcaption><strong>v0 by Vercel 定价截图</strong><span>Free、Team、Business、Enterprise 分层，Team 为 $30/用户/月。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-lovable-plans.png"><img src="evidence/pricing-lovable-plans.png" alt="Lovable pricing plans screenshot" /><figcaption><strong>Lovable 基础定价截图</strong><span>Free、Pro、Business、Enterprise，Pro 为 $25/月，Business 为 $50/月。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-lovable-student.png"><img src="evidence/pricing-lovable-student.png" alt="Lovable student discount screenshot" /><figcaption><strong>Lovable 学生优惠截图</strong><span>学生验证后最高可享 Lovable Pro 50% off，并提供 campus 入口。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-replit-annual.png"><img src="evidence/pricing-replit-annual.png" alt="Replit annual pricing screenshot" /><figcaption><strong>Replit 年付定价截图</strong><span>Core 年付显示 $25 到 $20，Pro 显示 $100 到 $95。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-replit-monthly.png"><img src="evidence/pricing-replit-monthly.png" alt="Replit monthly pricing screenshot" /><figcaption><strong>Replit 月付定价截图</strong><span>Free、Core、Pro、Enterprise 分层，强调 Agent credits 与部署能力。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-bubble.png"><img src="evidence/pricing-bubble.png" alt="Bubble pricing screenshot" /><figcaption><strong>Bubble.io 定价截图</strong><span>Starter $59/月、Growth $209/月、Team $549/月，年付最高可省 20%。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-readdy-monthly.png"><img src="evidence/pricing-readdy-monthly.png" alt="Readdy monthly pricing screenshot" /><figcaption><strong>Readdy 月付定价截图</strong><span>从 Free 到 Ultimate，价格跨度从 $0 到 $1299/月。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-readdy-features.png"><img src="evidence/pricing-readdy-features.png" alt="Readdy feature details screenshot" /><figcaption><strong>Readdy 功能权益截图</strong><span>高阶套餐覆盖 backend、AI receptionist、SEO、GitHub、export code 等能力。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-readdy-annual.png"><img src="evidence/pricing-readdy-annual.png" alt="Readdy annual discount screenshot" /><figcaption><strong>Readdy 年付折扣截图</strong><span>1 年 40% off，2 年 50% off，3 年 60% off，长期订阅折扣非常激进。</span></figcaption></a></figure>
+        <figure class="card pricing-shot"><a href="evidence/pricing-autocoder.png"><img src="evidence/pricing-autocoder.png" alt="Autocoder pricing screenshot" /><figcaption><strong>Autocoder 当前定价截图</strong><span>Free、Standard $25/用户/月、Pro $60/用户/月，以 credits、后端、域名和支持分层。</span></figcaption></a></figure>
+      </div>
+      <p class="pricing-note">建议口径：截图用于本次竞品研究证据展示；正式对外引用前需再次核验各平台官网实时价格。</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>5. 社媒热度与用户情绪</h2>
+        <p class="section-note">热度为平台内相对指数，优先采用公开可见账号、社区和截图指标。</p>
+      </div>
+      <div class="heat-grid">
+        <article class="card product-card">
+          <h3>Replit <span class="tag medium">中</span></h3>
+          <div class="bar-row"><div class="bar-label"><span>Reddit</span><span>42</span></div><div class="bar"><span style="width: 42%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Discord</span><span>40</span></div><div class="bar"><span style="width: 40%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>X</span><span>100</span></div><div class="bar"><span style="width: 100%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Instagram</span><span>60</span></div><div class="bar"><span style="width: 60%;"></span></div></div>
+          <div class="sentiment"><div>正向<strong>52%</strong></div><div>中性<strong>26%</strong></div><div>负向<strong>22%</strong></div></div>
+        </article>
+        <article class="card product-card">
+          <h3>Lovable <span class="tag high">高</span></h3>
+          <div class="bar-row"><div class="bar-label"><span>Reddit</span><span>95</span></div><div class="bar"><span style="width: 95%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Discord</span><span>100</span></div><div class="bar"><span style="width: 100%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>X</span><span>70</span></div><div class="bar"><span style="width: 70%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Instagram</span><span>100</span></div><div class="bar"><span style="width: 100%;"></span></div></div>
+          <div class="sentiment"><div>正向<strong>68%</strong></div><div>中性<strong>20%</strong></div><div>负向<strong>12%</strong></div></div>
+        </article>
+        <article class="card product-card">
+          <h3>v0 <span class="tag low">低</span></h3>
+          <div class="bar-row"><div class="bar-label"><span>Reddit</span><span>8</span></div><div class="bar"><span style="width: 8%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Discord</span><span>30</span></div><div class="bar"><span style="width: 30%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>X</span><span>60</span></div><div class="bar"><span style="width: 60%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Instagram</span><span>8</span></div><div class="bar"><span style="width: 8%;"></span></div></div>
+          <div class="sentiment"><div>正向<strong>50%</strong></div><div>中性<strong>25%</strong></div><div>负向<strong>25%</strong></div></div>
+        </article>
+        <article class="card product-card">
+          <h3>Bubble.io <span class="tag low">低</span></h3>
+          <div class="bar-row"><div class="bar-label"><span>Reddit</span><span>18</span></div><div class="bar"><span style="width: 18%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Discord</span><span>8</span></div><div class="bar"><span style="width: 8%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>X</span><span>55</span></div><div class="bar"><span style="width: 55%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Instagram</span><span>10</span></div><div class="bar"><span style="width: 10%;"></span></div></div>
+          <div class="sentiment"><div>正向<strong>45%</strong></div><div>中性<strong>34%</strong></div><div>负向<strong>21%</strong></div></div>
+        </article>
+        <article class="card product-card">
+          <h3>Readdy <span class="tag low">低</span></h3>
+          <div class="bar-row"><div class="bar-label"><span>Reddit</span><span>10</span></div><div class="bar"><span style="width: 10%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Discord</span><span>12</span></div><div class="bar"><span style="width: 12%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>X</span><span>12</span></div><div class="bar"><span style="width: 12%;"></span></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Instagram</span><span>6</span></div><div class="bar"><span style="width: 6%;"></span></div></div>
+          <div class="sentiment"><div>正向<strong>52%</strong></div><div>中性<strong>38%</strong></div><div>负向<strong>10%</strong></div></div>
+        </article>
+      </div>
+      <p class="method-note">解读提醒：热度代表讨论量和传播强度，不等于用户好评；情绪代表用户态度，需结合具体帖子和评论判断。</p>
+      <p class="method-note">评分口径：每个平台单独归一化为 0-100；Reddit 参考周贡献/周访问/成员规模，Discord 参考公开成员与在线数，X 与 Instagram 参考官方账号粉丝、发帖量和互动活跃度；无法核验官方账号的平台保守降权。</p>
+      <div class="evidence-grid">
+        <article class="evidence-card"><h3>Reddit 校准 <span class="confidence confidence-a">A</span></h3><p>Lovable 约 1.4K 周贡献，高于 Replit 约 531；v0、Readdy 和 Bubble.io 截图证据显示活跃度明显更低。</p></article>
+        <article class="evidence-card"><h3>Discord 校准 <span class="confidence confidence-b">B</span></h3><p>Lovable 官方社区公开标注 160K+ builders；Replit 可见非官方社区约 19.4K members；其余产品缺少可核验官方 Discord。</p></article>
+        <article class="evidence-card"><h3>X 校准 <span class="confidence confidence-b">B</span></h3><p>Replit、Lovable、Bubble 具备较强官方账号基数；Readdy 约 2K followers；v0 更多依赖 Vercel 生态传播。</p></article>
+        <article class="evidence-card"><h3>Instagram 校准 <span class="confidence confidence-b">B</span></h3><p>Lovable 约 263K+ followers，高于 Replit 约 113K；Bubble.io、v0、Readdy 未确认高活跃官方账号，保守计分。</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>6. 用户声音：高频讨论主题</h2>
+        <p class="section-note">将社媒评论归纳为表扬点、痛点和功能诉求。</p>
+      </div>
+      <div class="theme-grid">
+        <article class="card theme-card"><span class="tag high">表扬</span><h3>快速原型</h3><p>用户认可从想法到可演示产品的速度。</p></article>
+        <article class="card theme-card"><span class="tag high">痛点</span><h3>调试不透明</h3><p>AI 出错后，用户难以理解原因和修复路径。</p></article>
+        <article class="card theme-card"><span class="tag medium">诉求</span><h3>后端可用</h3><p>登录、数据库、权限和部署能力越来越关键。</p></article>
+        <article class="card theme-card"><span class="tag blue">诉求</span><h3>代码可控</h3><p>开发者希望代码可导出、可审查、可维护。</p></article>
+      </div>
+      <div class="pain-chart-grid">
+        <div class="card pie-panel">
+          <div class="pie-chart" aria-label="负向反馈构成饼图"></div>
+          <ul class="legend-list">
+            <li style="--dot-color:#dc2626;"><span class="legend-dot"></span><span>Bug 或不可预测错误</span><strong>28%</strong></li>
+            <li style="--dot-color:#d97706;"><span class="legend-dot"></span><span>后端与架构不可控</span><strong>18%</strong></li>
+            <li style="--dot-color:#2563eb;"><span class="legend-dot"></span><span>安全与隐私</span><strong>17%</strong></li>
+            <li style="--dot-color:#7c3aed;"><span class="legend-dot"></span><span>生成结果难以修改</span><strong>15%</strong></li>
+            <li style="--dot-color:#16a34a;"><span class="legend-dot"></span><span>最终部署困难</span><strong>11%</strong></li>
+            <li style="--dot-color:#64736f;"><span class="legend-dot"></span><span>提示词门槛</span><strong>11%</strong></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>调试 / 测试不透明为什么重要</h3>
+          <ul class="bullet-list">
+            <li><span class="tag high">负向反馈</span> 用户最怕的不是 AI 慢一点，而是生成结果出现 Bug 后不知道错在哪里。</li>
+            <li><span class="tag medium">信任断点</span> 当错误原因、修改文件、测试结果和上线风险不可见时，用户会停止继续投入。</li>
+            <li><span class="tag blue">产品机会</span> 把 AI 的修改过程、测试结论和修复建议可视化，本质上是在把“黑盒生成”变成“可托付工作流”。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="negative-grid">
+        <article class="card negative-card"><span class="tag high">负向反馈</span><h3>不可预测 Bug</h3><p>高频担忧来自生成结果不稳定、错误原因不清楚、修复成本不可预期。</p></article>
+        <article class="card negative-card"><span class="tag medium">我们能给什么</span><h3>可解释的测试与修复</h3><p>提供变更摘要、失败定位、自动测试、回滚提示和上线检查，降低用户试错成本。</p></article>
+        <article class="card negative-card"><span class="tag blue">解决方案</span><h3>透明 AI 交付层</h3><p>把提示词、代码变更、测试结果、部署状态串成一条可追踪流程，让用户知道每一步发生了什么。</p></article>
+      </div>
+      <div class="quote-grid">
+        <article class="card quote-card">
+          <h3>Lovable：快速原型兴奋感</h3>
+          <div class="quote-meta"><span>Reddit</span><span>10 赞 / 30 评论</span><span>速度兴奋</span><span>截图证据</span></div>
+          <blockquote>“Lovable x Claude code is like nuclear bomb in ur hand”</blockquote>
+          <a href="evidence/reddit-lovable-community.png">查看截图</a>
+        </article>
+        <article class="card quote-card">
+          <h3>Lovable：部署与迁移诉求</h3>
+          <div class="quote-meta"><span>Reddit</span><span>11 赞</span><span>部署焦虑</span><span>生产化</span></div>
+          <blockquote>“When I hit a snag, I went back into Lovable and asked why my app wasn't deploying properly...”</blockquote>
+          <a href="https://www.reddit.com/r/lovable/comments/1tnv5rq/deploy_and_host_your_lovable_application_on/">查看帖子</a>
+        </article>
+        <article class="card quote-card">
+          <h3>Replit：上线前工程清理</h3>
+          <div class="quote-meta"><span>Reddit</span><span>30 赞</span><span>上线检查</span><span>工程化</span></div>
+          <blockquote>“Replit is great for shipping a first version fast... the jump to prod is mostly about tightening things up.”</blockquote>
+          <a href="https://www.reddit.com/r/replit/comments/1ti879x/6_things_i_check_in_replit_apps_before_going_to/">查看帖子</a>
+        </article>
+        <article class="card quote-card">
+          <h3>Replit：成本与等待焦虑</h3>
+          <div class="quote-meta"><span>Reddit</span><span>6 赞 / 多层回复</span><span>等待成本</span><span>价格痛点</span></div>
+          <blockquote>“All it needed to do was change a single line... that ended up costing me $0.88.”</blockquote>
+          <a href="https://www.reddit.com/r/replit/comments/1q807n2/088_for_a_oneline_fix_whats_going_on_with_replit/">查看帖子</a>
+        </article>
+        <article class="card quote-card">
+          <h3>Bubble.io：后端稳定性风险</h3>
+          <div class="quote-meta"><span>Reddit</span><span>截图证据</span><span>支付/API</span><span>后端稳定</span></div>
+          <blockquote>“Lost 40K by failed Stripe api”</blockquote>
+          <a href="evidence/reddit-bubbleio-community.png">查看截图</a>
+        </article>
+        <article class="card quote-card">
+          <h3>v0：高传播 UI 生成</h3>
+          <div class="quote-meta"><span>X</span><span>约 757.4K 浏览</span><span>界面生成</span><span>高传播</span></div>
+          <blockquote>“Generate UI in seconds with text or images.”</blockquote>
+          <a href="https://x.com/vercel/status/1735719381739454730">查看帖子</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>7. Autocoder 与竞品定位对比</h2>
+        <p class="section-note">竞品位置为方向性判断；Autocoder 为建议目标位，并非外部社媒统计数据。</p>
+      </div>
+      <div class="vs-grid">
+        <div class="panel position-map">
+          <div class="axis"></div>
+          <span class="dot" style="left: 62%; top: 34%;">Replit</span>
+          <span class="dot" style="left: 74%; top: 48%;">Lovable</span>
+          <span class="dot" style="left: 78%; top: 68%;">v0</span>
+          <span class="dot" style="left: 42%; top: 28%;">Bubble.io</span>
+          <span class="dot" style="left: 66%; top: 72%;">Readdy</span>
+          <span class="dot autocoder" style="left: 70%; top: 36%;">Autocoder 目标位</span>
+          <div class="map-source-note">说明：竞品位置来自社媒反馈与功能观察的综合判断；Autocoder 位置为基于当前战略建议绘制的目标定位。</div>
+        </div>
+        <div class="panel">
+          <ul class="bullet-list">
+            <li><span class="tag blue">定位</span> 既要生成快，也要让用户敢上线。</li>
+            <li><span class="tag high">缺口</span> 竞品擅长演示，但长期维护信任仍不足。</li>
+            <li><span class="tag medium">动作</span> 强化调试透明度、测试生成和上线检查。</li>
+            <li><span class="tag low">速度</span> 后台数据提示用户不愿等待，生成速度仍是核心体验；建议在提速的同时提升稳定交付。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>8. 战略判断与优化建议</h2>
+        <p class="section-note">围绕高热度痛点，沉淀对产品、市场和增长都可执行的建议。</p>
+      </div>
+      <div class="recommendations">
+        <article class="card rec-card"><div class="rec-index">1</div><h3>强化“快且稳”的市场主张</h3><p>速度是核心体验，但用户最终购买的是交付确定性；建议统一表达为“快速生成，放心上线”。</p></article>
+        <article class="card rec-card"><div class="rec-index">2</div><h3>产品化透明 AI 工作流</h3><p>把 Bug 定位、修改原因、测试结果和上线风险做成可见流程，回应用户对不可预测错误的核心担忧。</p></article>
+        <article class="card rec-card"><div class="rec-index">3</div><h3>用教程降低上手门槛</h3><p>围绕登录、支付、看板、权限和数据库模板沉淀教程与提示词指南，让新用户更快完成第一个可用项目。</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>9. Codex 视角：产品与商业化判断</h2>
+        <p class="section-note">以 AI 产品体验和开发者平台逻辑，判断机会、风险与转化路径。</p>
+      </div>
+      <div class="investor-thesis">
+        Codex 判断：Autocoder 的机会不在“再做一个生成器”，而在把 AI 生成转化为可上线、可维护、可持续使用的交付系统。
+        <span>如果能证明“更少 Bug、更快上手、更稳上线”，项目具备从学生/创作者轻量需求切入，再向创业者和小团队升级转化的商业潜力。</span>
+      </div>
+      <div class="investor-grid">
+        <article class="card investor-card"><span class="tag high">风险</span><h3>负向反馈会压低留存</h3><p>Bug、调试不透明和后端不可控会让用户在第一次失败后流失；这也是商业化前必须解决的信任问题。</p></article>
+        <article class="card investor-card"><span class="tag blue">解决方案</span><h3>从“生成”升级到“交付”</h3><p>用测试透明、模板化后端、部署检查和教程工作流，把用户从一次性试用带到持续项目建设。</p></article>
+        <article class="card investor-card"><span class="tag medium">转化点</span><h3>从教程到模板再到付费</h3><p>免费教程带来激活，业务模板提升完成率，部署、私有项目、后端能力和团队协作形成付费点。</p></article>
+        <article class="card investor-card"><span class="tag low">轻量转化</span><h3>能满足早期需求</h3><p>学生、个人项目和作品集场景适合轻量转化；但若要提高 ARPU，需要引导到 SaaS、看板、支付和数据库场景。</p></article>
+        <article class="card investor-card"><span class="tag high">护城河</span><h3>交付数据与模板沉淀</h3><p>长期壁垒来自高频场景模板、错误修复数据、测试策略和部署经验，而不是单纯模型调用。</p></article>
+        <article class="card investor-card"><span class="tag blue">结论</span><h3>先做高完成率，再做高客单价</h3><p>短期看激活率和首个项目完成率；中期看模板复用、部署转化和团队账户；长期看企业级可靠性。</p></article>
+      </div>
+    </section>
+
+    <p class="footer">本报告用于 Autocoder 内部竞品研究与汇报展示；社媒热度基于公开可见指标校准，自有问卷已排除邮箱等个人信息。</p>
+  </main>
+</body>
+</html>
